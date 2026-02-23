@@ -1,0 +1,71 @@
+static int T; 
+char keyFlag, keyCode; 
+int numTimes = 0; 
+
+const char CodesArray[10][5] = {
+    {'1', '1', '1', '1', '1'}, 
+    {'A', 'B', 'C', '2', 'A'},
+    {'D', 'E', 'F', '3', 'D'}, 
+    {'G', 'H', 'I', '4', 'G'}, 
+    {'J', 'K', 'L', '5', 'J'},
+    {'M', 'N', 'O', '6', 'M'}, 
+    {'P', 'Q', 'R', 'S', '7'},
+    {'T', 'U', 'V', '8', 'T'}, 
+    {'W', 'X', 'Y', 'Z', '9'},
+    {'0', ' '} 
+}; 
+
+void InitKeyPad(void); 
+char KeyPressed(void); 
+char getKey(void); 
+char getCode(char Row, char Column); 
+
+
+void InitKeypad (void) {
+    T = GetTimer(); //Get it from the Timer ADT
+    keyFlag = 0; 
+}
+
+char KeyPressed(void) {
+    //Pre: -
+    //Post: returns a 1 if a key was actually pressed. Destructive reading --> when it's read it resets 
+    char key = keyFlag; 
+    keyFlag = 0; 
+    return key;  
+}
+
+char getKey(void) {
+    return keyCode; 
+}
+
+//************ QUESTION: do we need to take into account if the user presses two keys at the same time or naah?? *********//
+char getCode(char Row, char Column){
+    //Pre: Row can have values 1, 2, 4 or 8. 
+        //Colum can have values from 0 to 7. 
+    //Post: Returns the code of the key that the user has pressed. 
+
+    switch(Column) {
+        case 1: Row = 0; break; //necessary
+        case 2: Row = 1; break; //necessary
+        case 3: Row = 0; break;
+
+        case 4: Row = 2; break; //necessary
+        case 5: Row = 0; break; 
+
+        case 6: Row = 1; break; 
+        case 7: Row = 0; break; 
+    }
+
+    if(Row == 4) {
+        Row = 3; 
+    }
+    else if(Row == 8) {
+        Row = 4; 
+    }
+    --Column; 
+    return CodesArray[Row*4 + Column][numTimes]; 
+}
+
+void Keypad_Motor() {
+
+}
